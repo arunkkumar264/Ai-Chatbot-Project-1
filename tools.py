@@ -264,15 +264,32 @@ def run_agent(question, document, max_steps=5):
 
         if reply.tool_calls:
             messages.append(reply)
+            results = []
 
             for call in reply.tool_calls:
+                result = str(_run_tool(
+                    call.function.name, call.function.arguments, document
+                ))
+                results.append((call.function.name, result))
                 messages.append({
                     "role": "tool",
                     "tool_name": call.function.name,
-                    "content": str(_run_tool(
-                        call.function.name, call.function.arguments, document
-                    )),
+                    "content": result,
                 })
+
+            # The small model often garbles numbers when rephrasing, so a
+            # calculator-only step is answered with the exact computed value.
+            if all(name == "calculator" for name, _ in results):
+                value = results[-1][1]
+
+                if not value.startswith("Unable"):
+                    try:
+                        number = float(value)
+                        value = str(int(number)) if number.is_integer() else f"{number:g}"
+                    except ValueError:
+                        pass
+
+                    return f"The answer is **{value}**."
             continue
 
         printed = _text_tool_call(reply.content)

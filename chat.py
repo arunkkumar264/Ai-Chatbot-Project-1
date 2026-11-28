@@ -272,7 +272,7 @@ def chatbot(question, history, document):
 
         if document is None:
             if _has(text, PDF_WORDS) and not _has(text, GENERAL_WORDS):
-                yield "Please upload a PDF first using the upload box on the left."
+                yield "Please upload a PDF first using the + button in the message box."
                 return
 
             yield from general_answer(question, history)
