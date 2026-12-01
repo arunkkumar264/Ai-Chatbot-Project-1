@@ -1,3 +1,4 @@
+
 """PDF Chatbot: the web interface. Run with `python app.py`."""
 
 import html
@@ -228,3 +229,4 @@ if __name__ == "__main__":
     threading.Thread(target=llm.warm_up, daemon=True).start()
 
     demo.launch(server_name="0.0.0.0", server_port=config.PORT, theme=THEME, css=CSS)
+
