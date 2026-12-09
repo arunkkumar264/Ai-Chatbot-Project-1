@@ -1,5 +1,3 @@
-"""The brain: decides how to answer, builds prompts, manages memory."""
-
 import re
 
 import config
